@@ -6,7 +6,7 @@ import leadershipTrainingImg from "../assets/leadershiptraining.webp";
 
 const GALLERYDATA = [
   {
-    id: 0,
+    id: 1,
     url: hackLagunaImg,
     title: "#HACKLAGUNA 2026",
     date: "November 14, 2026",
@@ -15,7 +15,7 @@ const GALLERYDATA = [
       "Bagged the championship place at #HackLaguna2026, representing the Team D or Alorika.",
   },
   {
-    id: 1,
+    id: 2,
     url: itsoImg,
     date: "November 4, 2026",
     place: "University of Makati",
@@ -23,8 +23,8 @@ const GALLERYDATA = [
     description:
       "Represented PUP San Pedro Campus and EXPLICIT for web design category at the 15th IT Skills Olympics held in the University of Makati (UMAK) last November 4, 2026. It uses HTML and CSS.",
   },
-  { 
-    id: 2,
+  {
+    id: 3,
     url: quizBeeImg,
     date: "October 29, 2026",
     place: "PUP-San Pedro",
@@ -33,7 +33,7 @@ const GALLERYDATA = [
       "Bagged 2nd placer for the ICT Quiz Bee under the Academics Category on Q4E 2026.",
   },
   {
-    id: 3,
+    id: 4,
     url: leadershipTrainingImg,
     date: "March 7, 2026",
     place: "Liceo de San Pedro",
@@ -51,6 +51,9 @@ function GalleryCard() {
         <img src={url} alt={title} />
       </div>
       <div className="gallery__info">
+        <div className="gallery__indexCount">
+          {id}/{GALLERYDATA.length}
+        </div>
         <div className="gallery__card_title">{title}</div>
         <div className="gallery__card_date label">
           {date} | {place}{" "}
