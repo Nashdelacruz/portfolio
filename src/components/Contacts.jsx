@@ -1,3 +1,7 @@
+import { useState } from "react";
+
+let isRendered = false;
+
 function ContactList() {
   const contacts = [
     { id: 1, website: "GitHub", link: "https://github.com/Nashdelacruz" },
@@ -31,7 +35,9 @@ function ContactList() {
             onClick={() => {
               // Anti-scraping measure: Confirm before opening mailto links
               if (contacts.link.startsWith("mailto:")) {
-                let confirmation = confirm("Click OK to send an email.\nThis is a security measure to prevent scraping.");
+                let confirmation = confirm(
+                  "Click OK to send an email.\nThis is a security measure to prevent scraping.",
+                );
                 if (confirmation) {
                   window.location.href = contacts.link;
                 }
@@ -50,6 +56,19 @@ function ContactList() {
 }
 
 export default function Contacts() {
+  if (localStorage.getItem("totalVisits") == null) {
+    localStorage.setItem("totalVisits", 0);
+  }
+
+  let visitStats = localStorage.getItem("totalVisits");
+  const [totalVisit, setTotalVisit] = useState(visitStats);
+
+  if (!isRendered) {
+    isRendered = true;
+    localStorage.setItem("totalVisits", parseInt(visitStats) + 1);
+    setTotalVisit(parseInt(visitStats) + 1);
+  }
+
   return (
     <section className="contact normal" id="contact">
       <div className="contact__container">
@@ -72,6 +91,9 @@ export default function Contacts() {
             Thursday, January 01, 1970 at 12:00:00 AM
           </p>
         </div> */}
+        <p className="centered">
+          You have visited my portfolio <strong>{totalVisit}</strong> times!
+        </p>
       </div>
     </section>
   );

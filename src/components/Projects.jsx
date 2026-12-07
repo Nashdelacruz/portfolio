@@ -66,12 +66,14 @@ export default function Projects() {
             description="A cyberspace-themed game where players solve randomized binary
                   to decimal problems from 7 bits to most toughest 16 bits. It
                   uses C# and Unity Game Development."
+            projectSrc="https://www.y8.com/games/galatic_binary"
           />
           <ProjectCards
             period="2024"
             title="Rolling Mathematics"
             description="This is my very first game published to the internet. It uses
                   C# and Unity Game Engine"
+            projectSrc="https://www.y8.com/games/rolling_mathematics"
           />
           <ProjectCards
             period="2024"
