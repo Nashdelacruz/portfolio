@@ -92,7 +92,7 @@ export default function Contacts() {
           </p>
         </div> */}
         <p className="centered">
-          You have visited my portfolio <strong>{totalVisit}</strong> times!
+          You have visited my portfolio {totalVisit === 1 ? <strong>for the first time!</strong> : <strong>{totalVisit} times!</strong>} 
         </p>
       </div>
     </section>
