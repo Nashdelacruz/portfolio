@@ -3,25 +3,21 @@ import { useState } from "react";
 let isRendered = false;
 
 function ContactList() {
-  const contacts = [
-    { id: 1, website: "GitHub", link: "https://github.com/Nashdelacruz" },
+  const CONTACTS = [
+    { website: "GitHub", link: "https://github.com/Nashdelacruz" },
     {
-      id: 2,
       website: "X",
       link: "https://x.com/NashDelacruzYT",
     },
     {
-      id: 3,
       website: "LinkedIn",
       link: "https://linkedin.com/in/nash-dela-cruz-875618449",
     },
     {
-      id: 4,
       website: "Facebook",
       link: "https://www.facebook.com/jane.baccay.169",
     },
     {
-      id: 5,
       website: "Email",
       link: "mailto:nashalexanderdelacruz@gmail.com",
     },
@@ -29,25 +25,25 @@ function ContactList() {
 
   return (
     <ul>
-      {contacts.map((contacts) => (
-        <li key={contacts.id}>
+      {CONTACTS.map((contact, index) => (
+        <li key={index}>
           <button
             onClick={() => {
               // Anti-scraping measure: Confirm before opening mailto links
-              if (contacts.link.startsWith("mailto:")) {
+              if (contact.link.startsWith("mailto:")) {
                 let confirmation = confirm(
                   "Click OK to send an email.\nThis is a security measure to prevent scraping.",
                 );
                 if (confirmation) {
-                  window.location.href = contacts.link;
+                  window.location.href = contact.link;
                 }
               } else {
-                window.open(contacts.link, "_blank");
+                window.open(contact.link, "_blank");
               }
             }}
             className="glassmorphism_button"
           >
-            {contacts.website}
+            {contact.website}
           </button>
         </li>
       ))}
@@ -92,7 +88,12 @@ export default function Contacts() {
           </p>
         </div> */}
         <p className="centered">
-          You have visited my portfolio {totalVisit === 1 ? <strong>for the first time!</strong> : <strong>{totalVisit} times!</strong>} 
+          You have visited my portfolio{" "}
+          {totalVisit === 1 ? (
+            <strong>for the first time!</strong>
+          ) : (
+            <strong>{totalVisit} times!</strong>
+          )}
         </p>
       </div>
     </section>
